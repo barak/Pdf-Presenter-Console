@@ -1,3 +1,9 @@
+pdf-presenter-console (4.7.0-2) UNRELEASED; urgency=medium
+
+  * Update packaging scripts
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Mon, 02 Feb 2026 18:02:37 +0000
+
 pdf-presenter-console (4.7.0-1) unstable; urgency=medium
 
   * Track upstream through monitor-fixes, commit 4b5060f

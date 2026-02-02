@@ -1,6 +1,7 @@
-version=4
+Version: 5
 
-# group upstream maintainers, repo tags
-https://github.com/pdfpc/pdfpc/tags (?:.*/)?v?@ANY_VERSION@@ARCHIVE_EXT@
+Template: Github
+Owner: pdfpc
+Project: pdfpc
 
 # See competition at http://michaeldadams.org/projects/haskell-pdf-presenter
