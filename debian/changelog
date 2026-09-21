@@ -1,6 +1,8 @@
 pdf-presenter-console (4.7.0-2) UNRELEASED; urgency=medium
 
   * Update packaging scripts
+  * Replace FSF postal address with a reference to
+    https://www.gnu.org/licenses/.
 
  -- Barak A. Pearlmutter <bap@debian.org>  Mon, 02 Feb 2026 18:02:37 +0000
 
