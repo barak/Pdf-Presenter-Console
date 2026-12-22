@@ -111,14 +111,14 @@ namespace pdfpc {
 #if REST
             {"rest-port", 'p', 0, OptionArg.INT,
                 ref Options.rest_port,
-                "REST port number [8088]", null},
+                "REST port number [8088]", "P"},
 #endif
             {"page", 'P', 0, OptionArg.INT,
                 ref page_hnum,
                 "Go to page number N directly after startup", "N"},
             {"page-transition", 'r', 0, OptionArg.STRING,
                 ref Options.default_transition,
-                "Set default page transition", "TYPE"},
+                "Set default page transition (type[:duration[:angle[:alignment[:direction]]]])", "TYPE"},
             {"pdfpc-location", 'R', 0, OptionArg.STRING,
                 ref Options.pdfpc_location,
                 "Full path location to a pdfpc file", "PATH"},
@@ -144,7 +144,7 @@ namespace pdfpc {
 #endif
             {"windowed", 'w', 0, OptionArg.STRING,
                 ref Options.windowed,
-                "Run in the given windowed mode", "MODE"},
+                "Run in the given windowed mode (none|both|presentation|presenter)", "MODE"},
             {"wayland-workaround", 'W', 0, 0,
                 ref Options.wayland_workaround,
                 "Enable Wayland-specific workaround", null},
@@ -175,6 +175,7 @@ namespace pdfpc {
 
             var context = new OptionContext("<pdf-file>");
             context.add_main_entries(options, null);
+            context.set_summary("See man pages pdfpc(1) and pdfpcrc(5) for detailed explanations.");
 
             try {
                 context.parse(ref args);
@@ -208,12 +209,7 @@ namespace pdfpc {
             Gtk.StyleContext.add_provider_for_screen(Gdk.Display.get_default().get_default_screen(),
                 userProvider, Gtk.STYLE_PROVIDER_PRIORITY_USER);
 
-            string distCssPath;
-            if (Options.no_install) {
-                distCssPath = Path.build_filename(Paths.SOURCE_PATH, "css/pdfpc.css");
-            } else {
-                distCssPath = Path.build_filename(Paths.SHARE_PATH, "css/pdfpc.css");
-            }
+            string distCssPath = Resources.resolve("css/pdfpc.css");
             var legacyUserCssPath = Path.build_filename(GLib.Environment.get_user_config_dir(), "pdfpc.css");
             var userCssPath = Path.build_filename(GLib.Environment.get_user_config_dir(), "pdfpc", "pdfpc.css");
 
@@ -283,14 +279,7 @@ namespace pdfpc {
 
             ConfigFileReader configFileReader = new ConfigFileReader();
 
-            string systemConfig;
-            if (Options.no_install) {
-                systemConfig = Path.build_filename(Paths.SOURCE_PATH,
-                    "rc/pdfpcrc");
-            } else {
-                systemConfig = Path.build_filename(Paths.CONF_PATH,
-                    "pdfpcrc");
-            }
+            string systemConfig = Resources.resolve_system_config();
             configFileReader.readConfig(systemConfig);
 
             // First, try the XDG config directory
@@ -574,6 +563,7 @@ namespace pdfpc {
          * Basic application entry point
          */
         public static int main (string[] args) {
+            Resources.init(args[0]);
             var application = new Application();
             application.run(args);
 
