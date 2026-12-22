@@ -15,9 +15,24 @@ Copyright:
     2009-2011 Jakob Westhoff <jakob@westhoffswelt.de>
     2010 Joachim Breitner <mail@joachim-breitner.de>
     2011-2013 David Vilar <davvil@gmail.com>
+    2012 Matthias Larisch
+    2012 Pascal Germroth
+    2012 Thomas Tschager
     2012-2015 Robert Schroll <rschroll@gmail.com>
-    2012-2015 Andreas Bilke <andreas@bilke.org>
-    2012-2015 Robert Schroll <rschroll@gmail.com>
+    2012-2017 Andreas Bilke <andreas@bilke.org>
+    2013 Gabor Adam Toth
+    2013 Stefan Tauner
+    2014-2015 Séverin Lemaignan
+    2014-2016 Andy Barry
+    2015 endzone
+    2015 Jeremy Maitin-Shepard
+    2015 Maurizio Tomasi
+    2016 Joakim Nilsson
+    2017 Charles Reiss
+    2017 Olivier Pantalé
+    2017 Philipp Berndt
+    2017-2024 Evgeny Stambulchik
+    2022 Dov Grobgeld <dov.grobgeld@gmail.com>
 License: GPL-3
 
 Files: cmake/vala/*.cmake
@@ -27,7 +42,7 @@ Copyright:
 License: BSD-2-clause
 
 Files: debian/*
-Copyright: 2010-2015 Barak A. Pearlmutter <bap@debian.org>
+Copyright: 2010-2026 Barak A. Pearlmutter <bap@debian.org>
 License: public-domain
  This material is hereby released to the public domain.
 
