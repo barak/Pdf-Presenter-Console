@@ -2,6 +2,7 @@ Source: pdf-presenter-console
 Section: graphics
 Maintainer: Barak A. Pearlmutter <bap@debian.org>
 Build-Depends: debhelper-compat (= 14),
+		dh-sequence-single-binary,
 		cmake,
 		valac,
 		libgee-0.8-dev,
